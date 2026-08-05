@@ -1,0 +1,33 @@
+<Project>
+
+  <PropertyGroup>
+    <LangVersion>12.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Authors>Fernando Chiola</Authors>
+    <Company>Chiola</Company>
+    <Copyright>Copyright (c) Fernando Chiola</Copyright>
+    <RepositoryType>git</RepositoryType>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <!-- 0.x a propósito: BCP no está soportado (ver docs/protocol-notes.md) y la superficie pública
+         todavía puede tener cambios no compatibles hacia atrás antes de un 1.0.0 real. -->
+    <Version>0.1.0</Version>
+    <PackageIcon>icon.png</PackageIcon>
+    <PackageProjectUrl>https://github.com/ferchiola/Data.AseClient</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/ferchiola/Data.AseClient</RepositoryUrl>
+  </PropertyGroup>
+
+  <!-- Solo los proyectos de src/ tratan warnings como error; los de tests/ no. -->
+  <PropertyGroup Condition="$(MSBuildProjectDirectory.Contains('\src\'))">
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- CS1591 (falta doc XML en miembro público) no se fuerza por miembro; documentamos lo que
+         importa para el consumidor, no cada helper interno-pero-público de la superficie. -->
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+
+  <!-- Icono del paquete NuGet, compartido por los tres proyectos empaquetables de src/. -->
+  <ItemGroup Condition="$(MSBuildProjectDirectory.Contains('\src\'))">
+    <None Include="$(MSBuildThisFileDirectory)icon.png" Pack="true" Visible="false" PackagePath="" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,8 @@
+bin/
+obj/
+.vs/
+*.user
+*.suo
+
+# Datos de conexión reales para tests de integración (ver DatabaseLoginDetails.example.json)
+tests/Chiola.TestSupport/DatabaseLoginDetails.json

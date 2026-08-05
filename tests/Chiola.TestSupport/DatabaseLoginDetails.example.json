@@ -1,0 +1,7 @@
+{
+  "Server": "SERVER_ASE",
+  "Port": "5000",
+  "Database": "master",
+  "User": "sa",
+  "Pass": "Password"
+}

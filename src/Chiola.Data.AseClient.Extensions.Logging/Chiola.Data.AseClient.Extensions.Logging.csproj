@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net8.0;netstandard2.0</TargetFrameworks>
+    <RootNamespace>Chiola.Data.AseClient.Extensions.Logging</RootNamespace>
+    <AssemblyName>Chiola.Data.AseClient.Extensions.Logging</AssemblyName>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <IsPackable>true</IsPackable>
+    <Description>Adaptador opcional de ITdsLogger (Chiola.Tds) a Microsoft.Extensions.Logging.ILogger — separado del core para no forzar esta dependencia en Chiola.Tds/Chiola.Data.AseClient.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Chiola.Tds\Chiola.Tds.csproj" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="8.0.0" />
+  </ItemGroup>
+
+</Project>

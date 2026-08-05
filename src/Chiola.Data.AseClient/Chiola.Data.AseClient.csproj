@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net8.0;netstandard2.0</TargetFrameworks>
+    <RootNamespace>Chiola.Data.AseClient</RootNamespace>
+    <AssemblyName>Chiola.Data.AseClient</AssemblyName>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <IsPackable>true</IsPackable>
+    <Description>Driver ADO.NET para SAP Sybase ASE, implementado sobre Chiola.Tds (TDS 5.0 100% managed, sin dependencias nativas).</Description>
+    <!-- CS8765: los setters de las propiedades DbXxx que aceptan null (ConnectionString, CommandText,
+         ParameterName, etc.) chocan con AllowNullAttribute si se anota explícitamente, porque algún
+         paquete transitivo en netstandard2.0 ya define una versión internal del mismo atributo. La
+         nulabilidad real ya se maneja a mano en cada setter (value ?? string.Empty) — es solo la
+         anotación de metadata la que no matchea, no un bug de comportamiento. -->
+    <NoWarn>$(NoWarn);CS8765</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Chiola.Tds\Chiola.Tds.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Chiola.Data.AseClient.Tests" />
+    <InternalsVisibleTo Include="Chiola.TestSupport" />
+  </ItemGroup>
+
+</Project>

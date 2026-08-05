@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net8.0;netstandard2.0</TargetFrameworks>
+    <RootNamespace>Chiola.Tds</RootNamespace>
+    <AssemblyName>Chiola.Tds</AssemblyName>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <IsPackable>true</IsPackable>
+    <Description>Implementación 100% managed del protocolo TDS 5.0 (Tabular Data Stream) de SAP Sybase ASE, sin dependencias nativas.</Description>
+  </PropertyGroup>
+
+  <!-- cp850/iso_1/etc. no están en la tabla de encodings por defecto de .NET moderno en ningún TFM. -->
+  <ItemGroup>
+    <PackageReference Include="System.Text.Encoding.CodePages" Version="8.0.0" />
+  </ItemGroup>
+
+  <!-- netstandard2.0 carece de los overloads de Stream/Encoding basados en Span/Memory y de ValueTask nativo. -->
+  <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
+    <PackageReference Include="System.Memory" Version="4.5.5" />
+    <PackageReference Include="System.Buffers" Version="4.5.1" />
+    <PackageReference Include="System.Threading.Tasks.Extensions" Version="4.5.4" />
+    <!-- Polyfill de IAsyncDisposable/ValueTask para netstandard2.0. init-only setters (record/init)
+         necesitan además el shim de IsExternalInit en Compat/IsExternalInit.cs. -->
+    <PackageReference Include="Microsoft.Bcl.AsyncInterfaces" Version="8.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Chiola.Tds.Tests" />
+    <InternalsVisibleTo Include="Chiola.TestSupport" />
+  </ItemGroup>
+
+</Project>
