@@ -741,7 +741,8 @@ lugar. Pasos: `.NET 8 SDK` instalado user-local vía el script oficial `dotnet-i
 privilegios de administrador — `sudo` pedía contraseña interactiva, no disponible en este flujo),
 apuntando a `$HOME/.dotnet` dentro de la distro; el proyecto se accedió directo vía el mount
 `/mnt/c/...` (mismo checkout que Windows, sin clonar aparte); `SERVER_ASE` ya resolvía correctamente
-desde WSL (entrada propia en `/etc/hosts` de la distro, `a LAN IP of this machine`, preexistente) y el puerto
+desde WSL (entrada propia en `/etc/hosts` de la distro, preexistente, apuntando a la IP de LAN de esta
+misma máquina) y el puerto
 5000 respondía.
 
 **Resultado: los 77 tests (`Chiola.Tds.Tests` + `Chiola.Data.AseClient.Tests`) pasan igual en Linux
