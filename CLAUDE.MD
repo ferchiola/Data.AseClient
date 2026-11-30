@@ -1,3 +1,15 @@
+## Confidencialidad — este repo es público
+
+**Regla permanente (pedido explícito, 2026-11-30): nada de información de proyectos/clientes
+consumidores puede quedar en el repo de GitHub** (`github.com/ferchiola/Data.AseClient`, público) —
+ni en código, ni en comentarios, ni en docs, ni en mensajes de commit. Una IP interna de LAN quedó acá
+en `docs/protocol-notes.md` (detectada y reescrita del historial el 2026-11-30, misma auditoría que
+encontró casos similares en `EntityFrameworkCore.Ase`, `AseClient` y `SQLProxy`). Antes de commitear,
+repasar el diff buscando nombres de proyectos/clientes reales, IPs/hostnames internos, o credenciales
+— la lista de candidatos de nombres a evitar está en `projects/` del `CLAUDE.md` raíz del contenedor,
+no acá. Si un dato así ya quedó pusheado, avisar al usuario y preguntar antes de reescribir+forzar el
+historial (destructivo sobre un repo compartido).
+
 ## Prompt
 
 Quiero que implementes desde cero un driver ADO.NET para SAP Sybase ASE en C#, llamado **Chiola.Data.AseClient**, que implemente el protocolo TDS (Tabular Data Stream) versión 5.0 de forma 100% managed, sin dependencias de librerías nativas de Sybase (no COM, no libsybdb, no FreeTDS).
